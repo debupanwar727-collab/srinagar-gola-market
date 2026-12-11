@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: srinagar-gola-market-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: FRONTEND_ORIGIN
+        value: https://debupanwar727-collab.github.io
