@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#176b45"><meta name="description" content="Srinagar Gola Market - local shopping and home delivery">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+  <title>Srinagar Gola Market</title>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="mark">SG</div><div><b>Srinagar Gola Market</b><small>स्थानीय दुकानें • घर तक डिलीवरी</small></div></div><button id="cartButton" class="cart">🛒 <span id="cartCount">0</span></button></header>
+<section class="hero"><p class="eyebrow">श्रीनगर गढ़वाल की अपनी ऑनलाइन मार्केट</p><h1>जो चाहिए, अब घर बैठे मँगाइए।</h1><p>स्थानीय दुकानों से सामान चुनें और घर तक डिलीवरी पाएँ।</p><a href="#products" class="primary">सामान देखें</a></section>
+<main>
+<section class="searchbar"><input id="search" placeholder="सामान खोजें…"><select id="category"><option value="all">सभी कैटेगरी</option><option>किराना</option><option>फल और सब्ज़ियाँ</option><option>डेयरी</option><option>पर्सनल केयर</option><option>अन्य</option></select></section>
+<section><div class="section-head"><h2 id="products">लोकप्रिय सामान</h2><span class="muted">डेमो कैटलॉग</span></div><div id="productGrid" class="grid"></div></section>
+<section class="how"><h2>ऑर्डर कैसे करें?</h2><div class="steps"><div>① सामान चुनें</div><div>② कार्ट में डालें</div><div>③ पता और फोन भरें</div><div>④ दुकान से पुष्टि पाएँ</div></div></section>
+</main>
+<footer>© <span id="year"></span> Srinagar Gola Market · स्थानीय व्यापार को बढ़ावा</footer>
+<div id="drawer" class="drawer hidden"><div class="drawer-head"><h2>आपका कार्ट</h2><button id="closeCart" aria-label="बंद करें">✕</button></div><div id="cartItems"></div><div class="total">कुल: <b id="total">₹0</b></div><form id="checkout"><h3>डिलीवरी जानकारी</h3><input name="name" placeholder="आपका नाम" required><input name="phone" placeholder="मोबाइल नंबर" inputmode="tel" pattern="[0-9]{10}" required><textarea name="address" placeholder="पूरा डिलीवरी पता" required></textarea><button class="primary full" type="submit">ऑर्डर अनुरोध भेजें</button></form><p class="tiny">यह शुरुआती डेमो है। ऑर्डर अभी केवल इसी डिवाइस पर पुष्टि स्क्रीन दिखाता है; लाइव ऑर्डर के लिए सर्वर/WhatsApp कनेक्शन जोड़ना होगा।</p></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
