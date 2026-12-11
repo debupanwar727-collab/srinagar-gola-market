@@ -5,18 +5,18 @@ import rateLimit from "express-rate-limit";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import pg from "pg";
-import { randomUUID, randomBytes } from "node:crypto";
+import { randomUUID, randomBytes, timingSafeEqual } from "node:crypto";
 
 const { Pool } = pg;
 const app = express();
 const PORT = process.env.PORT || 10000;
 const DATABASE_URL = process.env.DATABASE_URL;
 const JWT_SECRET = process.env.JWT_SECRET;
-const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH;
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 const DELIVERY_SIGNUP_CODE = process.env.DELIVERY_SIGNUP_CODE;
 const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || "https://debupanwar727-collab.github.io";
 
-if (!DATABASE_URL || !JWT_SECRET || !ADMIN_PASSWORD_HASH) {
+if (!DATABASE_URL || !JWT_SECRET || !ADMIN_PASSWORD) {
   console.error("Missing DATABASE_URL, JWT_SECRET or ADMIN_PASSWORD_HASH environment variable.");
   process.exit(1);
 }
@@ -143,7 +143,7 @@ app.get("/api/track/:token", async (req, res) => {
 
 app.post("/api/auth/admin", async (req, res) => {
   const password = String(req.body?.password || "");
-  if (!(await bcrypt.compare(password, ADMIN_PASSWORD_HASH))) return res.status(401).json({ error: "पासवर्ड गलत है।" });
+  const supplied = Buffer.from(password);\n  const expected = Buffer.from(ADMIN_PASSWORD);\n  if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) return res.status(401).json({ error: "पासवर्ड गलत है।" });
   const token = jwt.sign({ role: "admin" }, JWT_SECRET, { expiresIn: "12h" });
   res.json({ token, role: "admin" });
 });
