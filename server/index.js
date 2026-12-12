@@ -143,7 +143,9 @@ app.get("/api/track/:token", async (req, res) => {
 
 app.post("/api/auth/admin", async (req, res) => {
   const password = String(req.body?.password || "");
-  const supplied = Buffer.from(password);\n  const expected = Buffer.from(ADMIN_PASSWORD);\n  if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) return res.status(401).json({ error: "पासवर्ड गलत है।" });
+  const supplied = Buffer.from(password);
+  const expected = Buffer.from(ADMIN_PASSWORD);
+  if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) return res.status(401).json({ error: "पासवर्ड गलत है।" });
   const token = jwt.sign({ role: "admin" }, JWT_SECRET, { expiresIn: "12h" });
   res.json({ token, role: "admin" });
 });
